@@ -6,6 +6,6 @@ QMQ分别从两个角度提供高可用能力：分片和复制
 
 当消息发送给master后，slave会从master同步消息，只有消息同步到slave后master才会返回成功的响应给producer，这就保证了master和slave上都有一致的消息。当master和slave之间的延迟增大时，会标记该group为readonly状态，这个时候将不再接收消息，只提供消息消费服务。下图为消息发送和主从同步示意图:
 
-![ha](../images/ha.png)
+![ha](https://github.com/qunarcorp/qmq/blob/master/docs/images/ha.png)
 
 目前当master离线后，不提供自动切换功能，需要人工启动master。当slave离线后，该group不再提供接收消息服务，只提供消息消费服务。当master出现故障，导致消息丢失时，可以将其切换为slave，原来的slave切换为master，slave将从master同步数据，同步完成后提供服务。
